@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Heritage Egypt - Dashboard</title>
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    nav {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav img {
+      width: 35px;
+      margin-right: 10px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2980b9;
+      color: #fff;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #1f618d;
+    }
+
+    /* === Chatbot Styles === */
+    #chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    #chatbox {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 300px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    #chat-header {
+      background: #007BFF;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    #chat-messages {
+      height: 200px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f8f9fa;
+    }
+
+    #chat-form {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    #chat-form input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    #chat-form button {
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    #chat-form button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1><img src="لوجو logo أزرق وبرتقالي بسيط تعليم.png" alt="Logo"> Heritage Egypt</h1>
+    <div>
+      <a href="signin.html" style="color:white; text-decoration:none;">تسجيل خروج</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <img src="https://goexholidays.com/uploads/0000/1/2023/11/23/egypt.jpg" alt="Tourism">
+      <h2>الأماكن السياحية</h2>
+      <p>اكتشف أهم المعالم السياحية في مصر مع الأسعار والتقييمات والخريطة</p>
+      <a href="tourism.html" class="btn">استكشف</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn.alweb.com/thumbs/hadaarah/article/fit710x532/%D9%83%D9%84-%D9%85%D8%A7-%D8%AA%D8%B1%D8%BA%D8%A8-%D9%85%D8%B9%D8%B1%D9%81%D8%AA%D9%87-%D8%B9%D9%86-%D8%A7%D9%84%D8%B9%D8%B5%D8%B1-%D8%A7%D9%84%D8%AD%D8%AC%D8%B1%D9%8A.jpg"
+        alt="History">
+      <h2>التاريخ والعصور</h2>
+      <p>تعرف على أهم العصور التاريخية والملوك وأعمالهم العظيمة</p>
+      <a href="history.html" class="btn">عرض</a>
+    </div>
+
+    <div class="card">
+      <img src="https://www.edarabia.com/ar/wp-content/uploads/2020/11/protect-heritage-4-ways-protect-heritage-cultural-traditions-country.jpg"
+        alt="Heritage">
+      <h2>حفظ التراث</h2>
+      <p>أماكن مميزة من التراث المصري وموقعها ولمحة عن تاريخها</p>
+      <a href="heritage.html" class="btn">اكتشف</a>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chat-toggle">💬</button>
+
+  <!-- Chatbot Box -->
+  <div id="chatbox">
+    <div id="chat-header">AI Chat</div>
+    <div id="chat-messages"></div>
+    <form id="chat-form">
+      <input type="text" id="message" placeholder="اكتب رسالتك..." required>
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="25358a4e-6d11-4077-b809-66e1587f5b8b";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+</body>
+</html>

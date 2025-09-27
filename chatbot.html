@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="25358a4e-6d11-4077-b809-66e1587f5b8b";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+  <meta charset="UTF-8">
+  <title>AI Chatbot</title>
+  <style>
+    #chatbox {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 320px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    #chat-header {
+      background: #007BFF;
+      color: #fff;
+      padding: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+    #chat-messages {
+      height: 250px;
+      padding: 10px;
+      overflow-y: auto;
+      border-bottom: 1px solid #ddd;
+    }
+    #chat-messages p {
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .user { background: #007BFF; color: white; text-align: right; }
+    .bot { background: #f1f1f1; color: black; text-align: left; }
+    #chat-form {
+      display: flex;
+    }
+    #chat-form input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+    #chat-form button {
+      background: #007BFF;
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشات بوت -->
+  <div id="chatbox">
+    <div id="chat-header">💬 Chat with AI</div>
+    <div id="chat-messages"></div>
+    <form id="chat-form">
+      <input type="text" id="message" placeholder="اكتب رسالتك..." required>
+      <button type="submit">إرسال</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("chat-form");
+    const messages = document.getElementById("chat-messages");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("message").value;
+
+      // عرض رسالة المستخدم
+      messages.innerHTML += `<p class="user">${msg}</p>`;
+      document.getElementById("message").value = "";
+
+      // ابعت الطلب للـ Laravel
+      let response = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": "{{ csrf_token() }}" // لو Laravel محمي
+        },
+        body: JSON.stringify({ message: msg })
+      });
+
+      let data = await response.json();
+
+      // عرض رد البوت
+      messages.innerHTML += `<p class="bot">${data.reply}</p>`;
+      messages.scrollTop = messages.scrollHeight;
+    });
+  </script>
+
+</body>
+</html>
